@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html class="scroll-smooth" lang="en">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700&amp;family=Inter:wght@400;500&amp;family=Geist:wght@400;500&amp;display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+        }
+        .technical-grid {
+            background-image: radial-gradient(circle, #d7c2c1 0.5px, transparent 0.5px);
+            background-size: 32px 32px;
+        }
+        .border-technical {
+            border-width: 0.5px;
+        }
+    </style>
+    <script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "tertiary-fixed-dim": "#d4c4b0",
+                      "on-error": "#ffffff",
+                      "on-surface-variant": "#524343",
+                      "tertiary-fixed": "#f0e0cb",
+                      "surface-tint": "#8a4d4e",
+                      "on-tertiary-fixed-variant": "#504536",
+                      "surface-container-lowest": "#ffffff",
+                      "on-primary-container": "#582527",
+                      "error": "#ba1a1a",
+                      "inverse-primary": "#ffb3b3",
+                      "on-secondary-fixed": "#021e2a",
+                      "secondary-fixed-dim": "#b0cada",
+                      "primary-fixed": "#ffdad9",
+                      "secondary-container": "#c9e4f4",
+                      "surface-container-low": "#f6f3f2",
+                      "surface-container-high": "#eae7e7",
+                      "on-primary-fixed-variant": "#6e3637",
+                      "primary-fixed-dim": "#ffb3b3",
+                      "inverse-surface": "#313030",
+                      "on-secondary": "#ffffff",
+                      "surface-container": "#f0eded",
+                      "on-tertiary": "#ffffff",
+                      "surface": "#fcf9f8",
+                      "on-error-container": "#93000a",
+                      "secondary-fixed": "#cce6f6",
+                      "outline": "#857372",
+                      "surface-bright": "#fcf9f8",
+                      "surface-container-highest": "#e5e2e1",
+                      "on-surface": "#1c1b1b",
+                      "inverse-on-surface": "#f3f0ef",
+                      "tertiary-container": "#aa9c89",
+                      "on-secondary-fixed-variant": "#314a57",
+                      "secondary": "#49626f",
+                      "surface-dim": "#dcd9d9",
+                      "tertiary": "#685d4c",
+                      "on-tertiary-fixed": "#221a0d",
+                      "surface-variant": "#e5e2e1",
+                      "primary": "#8a4d4e",
+                      "on-tertiary-container": "#3d3425",
+                      "on-secondary-container": "#4d6674",
+                      "outline-variant": "#d7c2c1",
+                      "on-primary": "#ffffff",
+                      "primary-container": "#d38b8b",
+                      "on-background": "#1c1b1b",
+                      "background": "#fcf9f8",
+                      "error-container": "#ffdad6",
+                      "on-primary-fixed": "#380c0f"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.125rem",
+                      "lg": "0.25rem",
+                      "xl": "0.5rem",
+                      "full": "0.75rem"
+              },
+              "spacing": {
+                      "gutter": "24px",
+                      "margin-mobile": "20px",
+                      "container-max": "1280px",
+                      "margin-desktop": "64px",
+                      "base": "8px"
+              },
+              "fontFamily": {
+                      "label-sm": ["Geist"],
+                      "body-md": ["Inter"],
+                      "display-lg": ["Montserrat"],
+                      "headline-lg-mobile": ["Montserrat"],
+                      "body-lg": ["Inter"],
+                      "headline-md": ["Montserrat"],
+                      "label-md": ["Geist"],
+                      "headline-lg": ["Montserrat"]
+              },
+              "fontSize": {
+                      "label-sm": ["12px", {"lineHeight": "16px", "letterSpacing": "0.08em", "fontWeight": "500"}],
+                      "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                      "display-lg": ["64px", {"lineHeight": "72px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                      "headline-lg-mobile": ["32px", {"lineHeight": "40px", "fontWeight": "600"}],
+                      "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                      "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                      "label-md": ["14px", {"lineHeight": "20px", "letterSpacing": "0.05em", "fontWeight": "500"}],
+                      "headline-lg": ["40px", {"lineHeight": "48px", "letterSpacing": "-0.01em", "fontWeight": "600"}]
+              }
+            },
+          },
+        }
+    </script>
+</head>
+<body class="bg-background text-on-background font-body-md selection:bg-primary-container selection:text-on-primary-container">
+<!-- TopNavBar -->
+<nav class="bg-surface/80 dark:bg-surface-dim/80 backdrop-blur-md border-b border-outline-variant/30 docked full-width top-0 sticky z-50">
+<div class="flex justify-between items-center w-full px-margin-desktop py-4 max-w-container-max mx-auto">
+<div class="flex items-center gap-4">
+<img alt="Ethos &amp; Edge Logo" class="h-14 w-14 object-contain" src="logo.png"/>
+<span class="text-headline-md font-headline-md font-bold tracking-tight text-on-surface dark:text-on-surface-variant">Ethos &amp; Edge</span>
+</div>
+<div class="hidden md:flex gap-8 items-center">
+<a class="text-on-surface-variant dark:text-on-tertiary-fixed-variant font-label-md text-label-md hover:text-primary dark:hover:text-primary-fixed-dim transition-colors duration-300" href="#pillars">Discover the OS</a>
+<a class="text-on-surface-variant dark:text-on-tertiary-fixed-variant font-label-md text-label-md hover:text-primary dark:hover:text-primary-fixed-dim transition-colors duration-300" href="#services">Services</a>
+<button onclick="openEnquiryModal()" class="bg-primary text-on-primary px-6 py-2.5 rounded-lg font-label-md text-label-md hover:opacity-80 transition-all duration-200">Get it NOW!</button>
+</div>
+</div>
+</nav>
+<main class="technical-grid">
+<!-- Hero Section -->
+<section class="relative pt-24 pb-32 overflow-hidden border-b border-outline-variant/30">
+<div class="max-w-container-max mx-auto px-margin-desktop">
+
+<h2 class="hero-title font-headline-md text-headline-md text-secondary mb-4">Dear AI Founders,</h2>
+<h1 class="hero-main font-display-lg text-display-lg md:text-[80px] leading-tight mb-8 max-w-4xl tracking-tighter">
+                    This isn't just a landing page: <span class="text-primary">It is an Open Letter</span>
+</h1>
+<div class="grid grid-cols-1 md:grid-cols-12 gap-gutter items-start">
+<div class="md:col-span-7">
+<p class="hero-text font-body-lg text-body-lg text-on-surface-variant leading-relaxed" style="margin-bottom: 30px;">
+                            I won’t waste your time telling you something you already know.</p>  <p style="margin-bottom: 30px;"> So let’s get straight to the point: <strong>traditional product management is dead</strong>.</p>  <p style="margin-bottom: 30px;">If you are still approaching your product development lifecycle through an old lens, you are doing a massive injustice to your product, your team, and your investors.
+                        </p>
+</div>
+<div class="md:col-span-5 relative">
+<div class="hero-image aspect-video w-full bg-tertiary-fixed-dim/20 border-technical border-secondary/30 relative overflow-hidden">
+<img class="w-full h-full object-cover grayscale hover:grayscale-0 transition-all duration-700" data-alt="Precision and engineering excellence architectural model" src="traditional-pdl.png"/>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- The Narrative -->
+<section class="py-24 bg-surface">
+<div class="max-w-container-max mx-auto px-margin-desktop grid grid-cols-1 md:grid-cols-12 gap-gutter">
+<div class="md:col-span-3">
+<div class="sticky top-32">
+<div class="h-px w-12 bg-primary mb-4"></div>
+</div>
+</div>
+<div class="md:col-span-9">
+<blockquote class="border-l-4 border-primary pl-8 py-4 mb-16">
+<p class="font-headline-lg text-headline-lg italic text-on-surface leading-tight">
+                            "Traditional product management is dead because it was built for a world of deterministic software. We now live in a probabilistic reality."
+                        </p>
+</blockquote>
+<div class="space-y-8 max-w-2xl text-on-surface-variant font-body-md text-body-md leading-relaxed">
+<p style="margin-bottom: 30px;">
+                            This isn’t theoretical. You are witnessing the shift in real-time.</p> <p style="margin-bottom: 30px;">Look at tech leaders like Spotify, who recently made coding mandatory for PM interviews.</p> <p style="margin-bottom: 30px;">Product Managers can no longer just orchestrate from the sidelines; they have to get their hands dirty in the technology itself.
+                        </p>
+<div class="narrative-box bg-background p-6 border-technical border-outline-variant">
+<h4 class="font-headline-md text-headline-md text-on-surface mb-4">1. The Problem: A Broken, Outdated Lifecycle</h4>
+<p class="mb-4">The traditional product development lifecycle was designed for a static world, not the dynamic, volatile environment of Artificial Intelligence. When you map out the old way of building, the systemic gaps become blindingly obvious:</p>
+<ul class="space-y-2 list-disc pl-5">
+<li>No space for design thinking: Human-centered design principles are treated as an afterthought rather than the core engine.</li>
+<li>No room for rapid experimentation: Building MVPs and prototyping—which inherently require technical execution—are pushed down the line.</li>
+<li>Compliance and governance are invisible: Risk management is ignored until it becomes an active crisis.</li>
+<li>Critical market steps are entirely missing: Go-To-Market (GTM) strategy, structured beta testing, and rigorous User Acceptance (UA) testing are completely left out of the core lifecycle.</li>
+</ul>
+</div>
+<div class="narrative-box bg-background p-6 border-technical border-outline-variant">
+<h4 class="font-headline-md text-headline-md text-on-surface mb-4">2. The Cost of the Old Way</h4>
+<p>
+                            Building an AI product under the old framework is like flying blind. Without user-centered design, your product is screaming “MAYDAY” before it even launches. Without embedded governance, you are running headfirst into regulatory nightmares, costly re-engineering, and compliance penalties (like the impending EU AI Act). Worse, because GTM planning is treated as optional rather than mandatory, you risk building an incredible piece of technology that absolutely nobody knows how to buy, use, or adopt. In the AI race, speed and precision are everything. The old path guarantees you lose both.
+                        </p>
+</div>
+<div class="pt-8">
+<p class="font-headline-md text-headline-md text-on-surface mb-4">3. Built on a Decade of Expertise</p>
+<p>
+                            To solve this exact structural crisis, I founded Ethos &amp; Edge. I have distilled my decade-long experience at the intersection of product strategy, engineering, and compliance into a comprehensive Product Management and Compliance OS engineered specifically for the demands of the AI age. This proprietary OS completely overhauls the traditional development path, equipping your organization with a sharp, unfair product development edge over your competitors. We don’t just consult; we re-engineer your operational framework based on six unshakeable pillars:
+                        </p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- The 6 Pillars Bento Grid -->
+<section class="py-32 bg-surface-container-low border-y border-outline-variant/30" id="pillars">
+<div class="max-w-container-max mx-auto px-margin-desktop">
+<div class="text-center mb-20">
+<h2 class="font-headline-lg text-headline-lg text-on-surface mb-4">The Ethos &amp; Edge OS</h2>
+<p class="text-on-surface-variant font-label-md text-label-md uppercase tracking-widest">6 Foundations of Precision Innovation</p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+<!-- Pillar 1 -->
+<div class="pillar-card bg-background p-8 border-technical border-outline-variant hover:border-primary transition-colors group">
+<span class="material-symbols-outlined text-4xl text-primary mb-6">palette</span>
+<h4 class="font-headline-md text-headline-md mb-3 group-hover:text-primary transition-colors">Design Thinking at the Core</h4>
+<p class="text-on-surface-variant text-body-md font-body-md">Ensuring human-centric UI/UX is woven into every feature from day one.</p>
+</div>
+<!-- Pillar 2 -->
+<div class="pillar-card bg-background p-8 border-technical border-outline-variant hover:border-primary transition-colors group">
+<span class="material-symbols-outlined text-4xl text-primary mb-6">gavel</span>
+<h4 class="font-headline-md text-headline-md mb-3 group-hover:text-primary transition-colors">Governance by Design</h4>
+<p class="text-on-surface-variant text-body-md font-body-md">Embedding compliance into the architecture so regulatory hurdles never slow you down.</p>
+</div>
+<!-- Pillar 3 -->
+<div class="pillar-card bg-background p-8 border-technical border-outline-variant hover:border-primary transition-colors group">
+<span class="material-symbols-outlined text-4xl text-primary mb-6">rocket_launch</span>
+<h4 class="font-headline-md text-headline-md mb-3 group-hover:text-primary transition-colors">Rapid Prototyping</h4>
+<p class="text-on-surface-variant text-body-md font-body-md">Visualizing, building, and refining MVPs rapidly before full-scale capital allocation.</p>
+</div>
+<!-- Pillar 4 -->
+<div class="pillar-card bg-background p-8 border-technical border-outline-variant hover:border-primary transition-colors group">
+<span class="material-symbols-outlined text-4xl text-primary mb-6">loop</span>
+<h4 class="font-headline-md text-headline-md mb-3 group-hover:text-primary transition-colors">Early Feedback Loops</h4>
+<p class="text-on-surface-variant text-body-md font-body-md">Testing products early with target cohorts to gather concrete feedback and de-risk development.</p>
+</div>
+<!-- Pillar 5 -->
+<div class="pillar-card bg-background p-8 border-technical border-outline-variant hover:border-primary transition-colors group">
+<span class="material-symbols-outlined text-4xl text-primary mb-6">settings_suggest</span>
+<h4 class="font-headline-md text-headline-md mb-3 group-hover:text-primary transition-colors">Integrated SDLC</h4>
+<p class="text-on-surface-variant text-body-md font-body-md">Moving the Software Development Lifecycle into the heart of product strategy, aligning engineering and product seamlessly.</p>
+</div>
+<!-- Pillar 6 -->
+<div class="pillar-card bg-background p-8 border-technical border-outline-variant hover:border-primary transition-colors group">
+<span class="material-symbols-outlined text-4xl text-primary mb-6">campaign</span>
+<h4 class="font-headline-md text-headline-md mb-3 group-hover:text-primary transition-colors">Mandatory GTM Embedding</h4>
+<p class="text-on-surface-variant text-body-md font-body-md">Treating distribution, launch, and market entry as core product features, not post-launch tasks.</p>
+</div>
+</div>
+<div class="mt-16 text-center">
+<a href="#services" class="inline-block bg-primary text-on-primary px-8 py-4 rounded-lg font-label-md text-label-md hover:opacity-90 transition-all">Learn More → Discover the OS</a>
+</div>
+</div>
+</section>
+<!-- Services Comparison -->
+<section class="py-32 bg-background" id="services">
+<div class="max-w-container-max mx-auto px-margin-desktop">
+<div class="mb-16">
+<h2 class="font-headline-lg text-headline-lg text-on-surface mb-4">Choose Your Strategic Advantage</h2>
+<p class="text-on-surface-variant font-body-lg text-body-lg">Deploying the Ethos &amp; Edge OS guarantees a streamlined path to market, bulletproof regulatory alignment, and a product that users love. Following are our services module which integrate this turnkey system into your company today. Choose the one that fits your needs.</p>
+</div>
+<div class="overflow-x-auto">
+<table class="services-table w-full border-collapse border-technical border-outline-variant">
+<thead>
+<tr class="bg-surface-container">
+<th class="p-6 border-technical border-outline-variant text-left font-label-md text-label-md uppercase tracking-wider text-secondary">Metric / Service</th>
+<th class="p-6 border-technical border-outline-variant text-left">
+<div class="font-headline-md text-headline-md text-primary mb-1">AI Product &amp; Compliance Diagnostic</div>
+<div class="font-label-sm text-label-sm text-on-surface-variant font-normal">Strategic Audit</div>
+</th>
+<th class="p-6 border-technical border-outline-variant text-left bg-primary/5">
+<div class="font-headline-md text-headline-md text-primary mb-1">Fractional Embedded CPO + AI Strategy Lead</div>
+<div class="font-label-sm text-label-sm text-on-surface-variant font-normal">Deep Partnership</div>
+</th>
+</tr>
+</thead>
+<tbody class="font-body-md text-body-md text-on-surface-variant">
+<tr>
+<td class="p-6 border-technical border-outline-variant font-label-md text-label-md text-on-surface">Time Commitment</td>
+<td class="p-6 border-technical border-outline-variant">20 Hours / Month</td>
+<td class="p-6 border-technical border-outline-variant bg-primary/5">40 Hours / Month</td>
+</tr>
+<tr>
+<td class="p-6 border-technical border-outline-variant font-label-md text-label-md text-on-surface">Timeframe</td>
+<td class="p-6 border-technical border-outline-variant">2 Months</td>
+<td class="p-6 border-technical border-outline-variant bg-primary/5">6 Months Minimum</td>
+</tr>
+<tr>
+<td class="p-6 border-technical border-outline-variant font-label-md text-label-md text-on-surface">Deliverables</td>
+<td class="p-6 border-technical border-outline-variant">Comprehensive product design teardown, High-impact MVP design concepts, Tailored Go-To-Market (GTM) strategies, EU AI Act risk classification for every AI system, Detailed Compliance Gap Report (15-20 pages), 90-day remediation roadmap with prioritized actions.</td>
+<td class="p-6 border-technical border-outline-variant bg-primary/5">Complete Product Development lifecycle ownership, End-to-end MVP development guidance, Complete Compliance and PRD documentation, User-centered UI/UX design thinking execution, Seamless SDLC engineering alignment, Full cross-functional team alignment to product vision, Complete ownership of GTM planning and launch execution.</td>
+</tr>
+<tr>
+<td class="p-6 border-technical border-outline-variant"></td>
+<td class="p-6 border-technical border-outline-variant">
+<button onclick="openEnquiryModal()" class="w-full py-3 bg-primary text-on-primary font-label-md text-label-md hover:opacity-90 transition-all">Discover OS</button>
+</td>
+<td class="p-6 border-technical border-outline-variant bg-primary/5">
+<button onclick="openEnquiryModal()" class="w-full py-3 bg-primary text-on-primary font-label-md text-label-md hover:opacity-90 transition-all">Discover OS</button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</section>
+<!-- Final Conclusion -->
+<section class="conclusion-section py-32 bg-surface-container-highest/20 border-t border-outline-variant/30">
+<div class="max-w-container-max mx-auto px-margin-desktop text-center">
+<div class="conclusion-content max-w-3xl mx-auto">
+<h2 class="font-headline-lg text-headline-lg text-on-surface mb-8">Let's build with edge, without losing our ethos.</h2>
+<p class="font-body-lg text-body-lg text-on-surface-variant mb-12">
+                        Now that you have a clear picture of what the Ethos &amp; Edge OS can do for your trajectory, what are you waiting for? Stop building the old way. Click the button above to secure your product's edge today.
+                    </p>
+<div class="flex flex-col items-center">
+<div class="mb-12 text-left w-full md:w-auto">
+<p class="font-body-md text-body-md italic text-on-surface-variant mb-2">Best regards,</p>
+<p class="font-headline-md text-headline-md text-primary font-bold">Shubham Bhattacharya</p>
+<p class="font-label-sm text-label-sm text-on-surface-variant">Founder, Ethos &amp; Edge</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+</main>
+	<!-- Enquiry Modal -->
+	<div id="enquiryModal" class="fixed inset-0 z-[100] hidden items-center justify-center bg-on-surface/40 backdrop-blur-sm p-4">
+	    <div class="bg-background w-full max-w-lg rounded-xl border-technical border-outline-variant shadow-2xl overflow-hidden animate-in fade-in zoom-in duration-300">
+	        <div class="p-8">
+	            <div class="flex justify-between items-center mb-8">
+	                <h3 class="font-headline-md text-headline-md text-on-surface">Secure Your Edge</h3>
+	                <button onclick="closeEnquiryModal()" class="text-on-surface-variant hover:text-on-surface transition-colors">
+	                    <span class="material-symbols-outlined">close</span>
+	                </button>
+	            </div>
+	            <form action="https://formspree.io/f/shubham.bharatintelligence@gmail.com" method="POST" class="space-y-6">
+	                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+	                    <div class="space-y-2">
+	                        <label class="font-label-sm text-label-sm uppercase tracking-wider text-on-surface-variant">Full Name</label>
+	                        <input type="text" name="name" required class="w-full px-4 py-3 rounded-lg border-technical border-outline-variant focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-all" placeholder="John Doe"/>
+	                    </div>
+	                    <div class="space-y-2">
+	                        <label class="font-label-sm text-label-sm uppercase tracking-wider text-on-surface-variant">Email Address</label>
+	                        <input type="email" name="email" required class="w-full px-4 py-3 rounded-lg border-technical border-outline-variant focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-all" placeholder="john@company.com"/>
+	                    </div>
+	                </div>
+	                <div class="space-y-2">
+	                    <label class="font-label-sm text-label-sm uppercase tracking-wider text-on-surface-variant">Company Name</label>
+	                    <input type="text" name="company" required class="w-full px-4 py-3 rounded-lg border-technical border-outline-variant focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-all" placeholder="AI Venture Labs"/>
+	                </div>
+	                <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+	                    <div class="md:col-span-1 space-y-2">
+	                        <label class="font-label-sm text-label-sm uppercase tracking-wider text-on-surface-variant">Country Code</label>
+	                        <select id="countryCodeSelect" name="country_code" class="w-full px-4 py-3 rounded-lg border-technical border-outline-variant focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-all bg-background">
+</select>
+	                    </div>
+	                    <div class="md:col-span-2 space-y-2">
+	                        <label class="font-label-sm text-label-sm uppercase tracking-wider text-on-surface-variant">Phone Number</label>
+	                        <input type="tel" name="phone" required class="w-full px-4 py-3 rounded-lg border-technical border-outline-variant focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-all" placeholder="98765 43210"/>
+	                    </div>
+	                </div>
+	                <div class="space-y-2">
+	                    <label class="font-label-sm text-label-sm uppercase tracking-wider text-on-surface-variant">Country</label>
+	                    <select id="countrySelect" name="country" required class="w-full px-4 py-3 rounded-lg border-technical border-outline-variant focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-all bg-background">
+    <option value="" disabled selected>Select your country</option>
+</select>
+	                </div>
+	                <button type="submit" class="w-full py-4 bg-primary text-on-primary font-label-md text-label-md rounded-lg hover:opacity-90 transition-all duration-300 shadow-lg shadow-primary/20">
+	                    Send Enquiry
+	                </button>
+	            </form>
+	        </div>
+	    </div>
+	</div>
+	<!-- Footer -->
+
+<footer class="bg-surface-container dark:bg-surface-container-lowest border-t border-outline-variant/50 dark:border-outline/30 full-width">
+<div class="grid grid-cols-1 md:grid-cols-2 gap-gutter px-margin-desktop py-16 max-w-container-max mx-auto">
+<div>
+<div class="flex items-center gap-4 mb-6">
+<img alt="Logo" class="h-12 w-12 grayscale opacity-50" src="logo.png"/>
+<span class="text-headline-md font-headline-md font-bold text-on-surface dark:text-on-surface-variant">Ethos &amp; Edge</span>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant max-w-xs mb-8">
+                    © 2026 Ethos &amp; Edge.
+                </p>
+</div>
+<div class="grid grid-cols-2 gap-gutter">
+<div class="flex flex-col gap-4">
+<a class="text-label-sm font-label-sm text-on-surface-variant dark:text-on-tertiary-fixed-variant hover:underline decoration-1 underline-offset-4 transition-all" href="#">Privacy Policy</a>
+<a class="text-label-sm font-label-sm text-on-surface-variant dark:text-on-tertiary-fixed-variant hover:underline decoration-1 underline-offset-4 transition-all" href="#">Terms of Service</a>
+</div>
+<div class="flex flex-col gap-4">
+<a class="text-label-sm font-label-sm text-on-surface-variant dark:text-on-tertiary-fixed-variant hover:underline decoration-1 underline-offset-4 transition-all" href="#">Compliance Framework</a>
+<a class="text-label-sm font-label-sm text-on-surface-variant dark:text-on-tertiary-fixed-variant hover:underline decoration-1 underline-offset-4 transition-all" href="#">LinkedIn</a>
+</div>
+</div>
+</div>
+</footer>
+<script>
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+
+        // Initialize GSAP
+        gsap.registerPlugin(ScrollTrigger);
+
+        // Hero Entrance Animation
+        const tl = gsap.timeline();
+        tl.from(".hero-title", {
+            y: 30,
+            opacity: 0,
+            duration: 0.8,
+            ease: "power3.out"
+        })
+        .from(".hero-main", {
+            y: 40,
+            opacity: 0,
+            duration: 0.8,
+            ease: "power3.out"
+        }, "-=0.5")
+        .from(".hero-text", {
+            y: 30,
+            opacity: 0,
+            duration: 0.8,
+            ease: "power3.out"
+        }, "-=0.4")
+        .from(".hero-image", {
+            scale: 0.9,
+            opacity: 0,
+            duration: 1,
+            ease: "power3.out"
+        }, "-=0.6");
+
+        // Narrative Sections Reveal
+        gsap.utils.toArray('.narrative-box').forEach(box => {
+            gsap.from(box, {
+                scrollTrigger: {
+                    trigger: box,
+                    start: "top 85%",
+                    toggleActions: "play none none none"
+                },
+                y: 50,
+                opacity: 0,
+                duration: 0.8,
+                ease: "power2.out"
+            });
+        });
+
+        // Pillars Bento Grid Stagger
+        gsap.from(".pillar-card", {
+            scrollTrigger: {
+                trigger: "#pillars",
+                start: "top 80%",
+                toggleActions: "play none none none"
+            },
+            y: 60,
+            opacity: 0,
+            duration: 0.8,
+            stagger: 0.15,
+            ease: "power3.out"
+        });
+
+        // Services Table Reveal
+        gsap.from(".services-table", {
+            scrollTrigger: {
+                trigger: "#services",
+                start: "top 80%",
+                toggleActions: "play none none none"
+            },
+            y: 40,
+            opacity: 0,
+            duration: 1,
+            ease: "power2.out"
+        });
+
+        // Final Conclusion & Button Float
+        gsap.from(".conclusion-content", {
+            scrollTrigger: {
+                trigger: ".conclusion-section",
+                start: "top 80%",
+                toggleActions: "play none none none"
+            },
+            opacity: 0,
+            y: 30,
+            duration: 1,
+            ease: "power2.out"
+        });
+
+
+        function openEnquiryModal() {
+            const modal = document.getElementById('enquiryModal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeEnquiryModal() {
+            const modal = document.getElementById('enquiryModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+            document.body.style.overflow = 'auto';
+        }
+
+        // Populate Country and Country Code Dropdowns
+        document.addEventListener('DOMContentLoaded', () => {
+            const countries = [
+                { name: "Afghanistan", code: "+93" }, { name: "Albania", code: "+355" }, { name: "Algeria", code: "+213" }, { name: "Andorra", code: "+376" }, { name: "Angola", code: "+244" }, { name: "Antigua and Barbuda", code: "+1-268" }, { name: "Argentina", code: "+54" }, { name: "Armenia", code: "+374" }, { name: "Australia", code: "+61" }, { name: "Austria", code: "+43" }, { name: "Azerbaijan", code: "+994" }, { name: "Bahamas", code: "+1-242" }, { name: "Bahrain", code: "+973" }, { name: "Bangladesh", code: "+880" }, { name: "Barbados", code: "+1-246" }, { name: "Belarus", code: "+375" }, { name: "Belgium", code: "+32" }, { name: "Belize", code: "+501" }, { name: "Benin", code: "+229" }, { name: "Bhutan", code: "+975" }, { name: "Bolivia", code: "+591" }, { name: "Bosnia and Herzegovina", code: "+387" }, { name: "Botswana", code: "+267" }, { name: "Brazil", code: "+55" }, { name: "Brunei", code: "+673" }, { name: "Bulgaria", code: "+359" }, { name: "Burkina Faso", code: "+226" }, { name: "Burundi", code: "+257" }, { name: "Cabo Verde", code: "+238" }, { name: "Cambodia", code: "+855" }, { name: "Cameroon", code: "+237" }, { name: "Canada", code: "+1" }, { name: "Central African Republic", code: "+236" }, { name: "Chad", code: "+235" }, { name: "Chile", code: "+56" }, { name: "China", code: "+86" }, { name: "Colombia", code: "+57" }, { name: "Comoros", code: "+269" }, { name: "Congo", code: "+242" }, { name: "Costa Rica", code: "+506" }, { name: "Croatia", code: "+385" }, { name: "Cuba", code: "+53" }, { name: "Cyprus", code: "+357" }, { name: "Czech Republic", code: "+420" }, { name: "Denmark", code: "+45" }, { name: "Djibouti", code: "+253" }, { name: "Dominica", code: "+1-767" }, { name: "Dominican Republic", code: "+1-809" }, { name: "East Timor", code: "+670" }, { name: "Ecuador", code: "+593" }, { name: "Egypt", code: "+20" }, { name: "El Salvador", code: "+503" }, { name: "Equatorial Guinea", code: "+240" }, { name: "Eritrea", code: "+291" }, { name: "Estonia", code: "+372" }, { name: "Eswatini", code: "+268" }, { name: "Ethiopia", code: "+251" }, { name: "Fiji", code: "+679" }, { name: "Finland", code: "+358" }, { name: "France", code: "+33" }, { name: "Gabon", code: "+241" }, { name: "Gambia", code: "+220" }, { name: "Georgia", code: "+995" }, { name: "Germany", code: "+49" }, { name: "Ghana", code: "+233" }, { name: "Greece", code: "+30" }, { name: "Grenada", code: "+1-473" }, { name: "Guatemala", code: "+502" }, { name: "Guinea", code: "+224" }, { name: "Guinea-Bissau", code: "+245" }, { name: "Guyana", code: "+592" }, { name: "Haiti", code: "+509" }, { name: "Honduras", code: "+504" }, { name: "Hong Kong", code: "+852" }, { name: "Hungary", code: "+36" }, { name: "Iceland", code: "+354" }, { name: "India", code: "+91" }, { name: "Indonesia", code: "+62" }, { name: "Iran", code: "+98" }, { name: "Iraq", code: "+964" }, { name: "Ireland", code: "+353" }, { name: "Israel", code: "+972" }, { name: "Italy", code: "+39" }, { name: "Jamaica", code: "+1-876" }, { name: "Japan", code: "+81" }, { name: "Jordan", code: "+962" }, { name: "Kazakhstan", code: "+7" }, { name: "Kenya", code: "+254" }, { name: "Kiribati", code: "+686" }, { name: "Kuwait", code: "+965" }, { name: "Kyrgyzstan", code: "+996" }, { name: "Laos", code: "+856" }, { name: "Latvia", code: "+371" }, { name: "Lebanon", code: "+961" }, { name: "Lesotho", code: "+266" }, { name: "Liberia", code: "+231" }, { name: "Libya", code: "+218" }, { name: "Liechtenstein", code: "+423" }, { name: "Lithuania", code: "+370" }, { name: "Luxembourg", code: "+352" }, { name: "Madagascar", code: "+261" }, { name: "Malawi", code: "+265" }, { name: "Malaysia", code: "+60" }, { name: "Maldives", code: "+960" }, { name: "Mali", code: "+223" }, { name: "Malta", code: "+356" }, { name: "Marshall Islands", code: "+692" }, { name: "Mauritania", code: "+222" }, { name: "Mauritius", code: "+230" }, { name: "Mexico", code: "+52" }, { name: "Micronesia", code: "+691" }, { name: "Moldova", code: "+373" }, { name: "Monaco", code: "+377" }, { name: "Mongolia", code: "+976" }, { name: "Montenegro", code: "+382" }, { name: "Morocco", code: "+212" }, { name: "Mozambique", code: "+258" }, { name: "Myanmar", code: "+95" }, { name: "Namibia", code: "+264" }, { name: "Nauru", code: "+680" }, { name: "Nepal", code: "+977" }, { name: "Netherlands", code: "+31" }, { name: "New Zealand", code: "+64" }, { name: "Nicaragua", code: "+505" }, { name: "Niger", code: "+227" }, { name: "Nigeria", code: "+234" }, { name: "North Korea", code: "+850" }, { name: "North Macedonia", code: "+389" }, { name: "Norway", code: "+47" }, { name: "Oman", code: "+968" }, { name: "Pakistan", code: "+92" }, { name: "Palau", code: "+680" }, { name: "Palestine", code: "+970" }, { name: "Panama", code: "+507" }, { name: "Papua New Guinea", code: "+675" }, { name: "Paraguay", code: "+595" }, { name: "Peru", code: "+51" }, { name: "Philippines", code: "+63" }, { name: "Poland", code: "+48" }, { name: "Portugal", code: "+351" }, { name: "Qatar", code: "+974" }, { name: "Romania", code: "+40" }, { name: "Russia", code: "+7" }, { name: "Rwanda", code: "+250" }, { name: "Saint Kitts and Nevis", code: "+1-869" }, { name: "Saint Lucia", code: "+1-758" }, { name: "Saint Vincent and the Grenadines", code: "+1-784" }, { name: "Samoa", code: "+685" }, { name: "San Marino", code: "+378" }, { name: "Sao Tome and Principe", code: "+239" }, { name: "Saudi Arabia", code: "+966" }, { name: "Senegal", code: "+221" }, { name: "Serbia", code: "+381" }, { name: "Seychelles", code: "+248" }, { name: "Sierra Leone", code: "+232" }, { name: "Singapore", code: "+65" }, { name: "Slovakia", code: "+421" }, { name: "Slovenia", code: "+386" }, { name: "Solomon Islands", code: "+677" }, { name: "Somalia", code: "+252" }, { name: "South Africa", code: "+27" }, { name: "South Korea", code: "+82" }, { name: "South Sudan", code: "+211" }, { name: "Spain", code: "+34" }, { name: "Sri Lanka", code: "+94" }, { name: "Sudan", code: "+249" }, { name: "Suriname", code: "+597" }, { name: "Sweden", code: "+46" }, { name: "Switzerland", code: "+41" }, { name: "Syria", code: "+963" }, { name: "Taiwan", code: "+886" }, { name: "Tajikistan", code: "+992" }, { name: "Tanzania", code: "+255" }, { name: "Thailand", code: "+66" }, { name: "Togo", code: "+228" }, { name: "Tonga", code: "+676" }, { name: "Trinidad and Tobago", code: "+1-868" }, { name: "Tunisia", code: "+216" }, { name: "Turkey", code: "+90" }, { name: "Turkmenistan", code: "+993" }, { name: "Tuvalu", code: "+1-688" }, { name: "Uganda", code: "+256" }, { name: "Ukraine", code: "+380" }, { name: "United Arab Emirates", code: "+971" }, { name: "United Kingdom", code: "+44" }, { name: "United States", code: "+1" }, { name: "Uruguay", code: "+598" }, { name: "Uzbekistan", code: "+998" }, { name: "Vanuatu", code: "+678" }, { name: "Venezuela", code: "+58" }, { name: "Vietnam", code: "+84" }, { name: "Yemen", code: "+967" }, { name: "Zambia", code: "+260" }, { name: "Zimbabwe", code: "+263" }
+            ];
+
+            const countryCodeSelect = document.getElementById('countryCodeSelect');
+            const countrySelect = document.getElementById('countrySelect');
+
+            if (countryCodeSelect && countrySelect) {
+                countries.forEach(country => {
+                    // Country Code Option
+                    const codeOption = document.createElement('option');
+                    codeOption.value = country.code;
+                    codeOption.textContent = `${country.name} (${country.code})`;
+                    countryCodeSelect.appendChild(codeOption);
+
+                    // Country Option
+                    const countryOption = document.createElement('option');
+                    countryOption.value = country.name;
+                    countryOption.textContent = country.name;
+                    countrySelect.appendChild(countryOption);
+                });
+            }
+        });
+    </script>
+</body>
+</html>
